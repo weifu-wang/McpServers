@@ -188,7 +188,7 @@ def get_info(path:str,ctx:Context) ->dict:
 
 @mcp.tool()
 def find_files(root:str,pattern:str,recursive:bool=True,max_results:int = 200,exclude_dirs:list=None,ctx:Context=None)->dict:
-    """按照正则表达式递归查找文件名匹配的文件，返回匹配路径李彪（默认排除常见构建目录）"""
+    """按照正则表达式递归查找文件名匹配的文件，返回匹配路径列表（默认排除常见构建目录）"""
     if not is_allowed(root):
         return deny()
     if exclude_dirs is None:
