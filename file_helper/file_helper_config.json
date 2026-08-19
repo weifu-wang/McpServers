@@ -1,0 +1,11 @@
+{
+    "allowed_folders":[
+        "D:\\"
+    ],
+    "allow_default_folder":true,
+    "default_folder":"",
+    "blacklist_folders":[
+        "C:\\Windows\\System32",
+        "C:\\Program Files"
+    ]
+}
