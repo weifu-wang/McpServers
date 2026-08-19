@@ -9,7 +9,7 @@ from pathlib import Path
 #===加载配置===
 def get_config():
     """加载配置文件，不存在则使用默认值"""
-    base_dir = Path(sys.executable).parent if getattr(sys,'forzen',False) else Path(__file__).parent
+    base_dir = Path(sys.executable).parent if getattr(sys,'frozen',False) else Path(__file__).parent
     cfg_path = base_dir/"file_helper_config.json"
     auto_default =str(Path(sys.executable).parent) if getattr(sys,'frozen',False) else str(Path(__file__).parent)
     defaults = {
@@ -60,7 +60,16 @@ def deny(reason = "文件路径禁止访问"):
 
 mcp = FastMCP("file_helper")
 
-#====10个工具===
+@mcp.tool()
+def debug_config(ctx:Context=None) -> dict:
+    """[诊断用]返回当前进程内存中实际生效的CONFIG内容，用于排查权限问题"""
+    return {
+        "success": True,
+        "config": CONFIG,
+        "exe_or_script_dir": str(Path(sys.executable).parent if getattr(sys,'frozen',False) else Path(__file__).parent)
+    }
+
+#====11个工具===
 
 @mcp.tool()
 def list_dir(path:str,ctx:Context) ->dict:
