@@ -14,7 +14,7 @@
 
 权限配置在 `file_helper_config.json` 中，与 exe 同目录，可自行编辑。
 
-## 工具清单（共 10 个）
+## 工具清单（共 11 个）
 
 ### 读取类
 
@@ -23,6 +23,8 @@
 | `list_dir(path)` | 列出指定目录下的文件和文件夹内容 |
 | `read_file(path)` | 读取文本文件内容 |
 | `get_info(path)` | 获取文件/目录信息（是否存在、大小、是否为目录、修改时间） |
+| `find_files(root, pattern, recursive=True, max_results=200, exclude_dirs=None)` | 按正则表达式递归查找文件名匹配的文件 |
+
 
 ### 写入类
 

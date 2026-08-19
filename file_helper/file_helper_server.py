@@ -3,6 +3,7 @@ import os
 import json
 import shutil
 import sys
+import re
 from pathlib import Path
 
 #===加载配置===
@@ -183,6 +184,42 @@ def get_info(path:str,ctx:Context) ->dict:
         return{"success":True,"path":path,"exists":False}
     except Exception as e:
         return {"success":False,"error":str(e)}
+
+
+@mcp.tool()
+def find_files(root:str,pattern:str,recursive:bool=True,max_results:int = 200,exclude_dirs:list=None,ctx:Context=None)->dict:
+    """按照正则表达式递归查找文件名匹配的文件，返回匹配路径李彪（默认排除常见构建目录）"""
+    if not is_allowed(root):
+        return deny()
+    if exclude_dirs is None:
+        exclude_dirs = ["Library",".git","obj","Temp","Logs","Builds","Bundles"]
+    try:
+        regex = re.compile(pattern)
+        matches =[]
+        truncated = False
+        if recursive:
+            for dirpath,dirnames,filenames in os.walk(root):
+                dirnames[:]= [d for d in dirnames if d not in exclude_dirs]
+                for name in filenames:
+                    if regex.search(name):
+                        matches.append(os.path.join(dirpath,name))
+                        if len(matches) >= max_results:
+                            truncated = True
+                            break
+                if truncated:
+                    break
+        else:
+            for name in os.listdir(root):
+                full = os.path.join(root,name)
+                if os.path.isfile(full) and regex.search(name):
+                    matches.append(full)
+                    if len(matches) >= max_results:
+                        truncated = True
+                        break
+        return {"success":True,"root":root,"pattern":pattern,"count":len(matches),"truncated":truncated,"matches":matches}
+    except Exception as e:
+        return {"success":False,"error":str(e)}
+    
 
 if __name__ =="__main__":
     mcp.run()
